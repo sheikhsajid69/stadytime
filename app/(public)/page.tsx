@@ -88,16 +88,16 @@ export default function PublicLandingPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-16">
       {/* ─── 1. Hero Section ─── */}
-      <div className="relative text-center max-w-3xl mx-auto space-y-4">
+      <div className="relative text-center max-w-2xl mx-auto space-y-5">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="mx-auto flex w-fit items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300"
+          className="mx-auto flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-[10px] font-bold tracking-wider uppercase text-primary"
         >
-          <Sparkles className="size-3.5" />
+          <Sparkles className="size-3" />
           Centralized Study Portal
         </motion.div>
 
@@ -105,16 +105,17 @@ export default function PublicLandingPage() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl"
+          className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl font-heading leading-tight"
+          style={{ letterSpacing: "-0.28px" }}
         >
-          Study Notes <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">Hub</span>
+          Study Notes <span className="text-primary font-bold">Hub</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-base text-white/50 sm:text-lg leading-relaxed max-w-2xl mx-auto"
+          className="text-sm text-muted-foreground sm:text-base leading-relaxed max-w-lg mx-auto font-sans"
         >
           Your central space for notes, resources, reference videos, and daily newsletter announcements. Search and filter instantly below.
         </motion.p>
@@ -123,14 +124,14 @@ export default function PublicLandingPage() {
       {/* ─── 2. Search & Stats Block ─── */}
       {loading ? (
         <div className="flex h-64 items-center justify-center">
-          <Loader2 className="size-8 animate-spin text-indigo-500" />
+          <Loader2 className="size-8 animate-spin text-primary" />
         </div>
       ) : (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="space-y-10"
+          className="space-y-12"
         >
           {/* Search bar */}
           <div className="max-w-md mx-auto">
@@ -143,20 +144,20 @@ export default function PublicLandingPage() {
 
           {/* Subjects Grid */}
           <div className="space-y-6">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                <BookOpen className="size-5 text-indigo-400" />
+            <div className="flex items-center justify-between border-b border-foreground/10 pb-3">
+              <h2 className="text-sm font-bold text-foreground flex items-center gap-2 font-heading uppercase tracking-wide">
+                <BookOpen className="size-4 text-primary" />
                 Subjects
               </h2>
-              <span className="text-xs text-white/40">
+              <span className="text-xs text-muted-foreground">
                 Showing {filteredSubjects.length} of {subjects.length} subjects
               </span>
             </div>
 
             {filteredSubjects.length === 0 ? (
-              <div className="py-16 text-center rounded-2xl border border-white/5 bg-white/[0.01]">
-                <HelpCircle className="mx-auto size-12 text-white/10 mb-3" />
-                <p className="text-sm text-white/40 italic">No subjects match your search filters.</p>
+              <div className="py-16 text-center rounded-lg border border-foreground/5 bg-secondary/20">
+                <HelpCircle className="mx-auto size-12 text-muted-foreground/30 mb-3" />
+                <p className="text-xs text-muted-foreground italic">No subjects match your search filters.</p>
               </div>
             ) : (
               <motion.div
@@ -177,53 +178,53 @@ export default function PublicLandingPage() {
           {/* ─── 3. Stats & Newsletter Double Section ─── */}
           <div className="grid gap-6 md:grid-cols-3">
             {/* Quick Stats card */}
-            <Card className="border-white/10 bg-white/[0.01] flex flex-col justify-between p-6">
+            <Card className="border-foreground/10 bg-card flex flex-col justify-between p-6 rounded-lg">
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-white/40 mb-4">Portal Statistics</h3>
-                <div className="space-y-3.5">
+                <h3 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-4 font-heading">Portal Statistics</h3>
+                <div className="space-y-3.5 font-sans">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-white/60">Subjects Categorized</span>
-                    <span className="text-sm font-bold text-white">{subjects.length}</span>
+                    <span className="text-xs text-muted-foreground">Subjects Categorized</span>
+                    <span className="text-xs font-bold text-foreground">{subjects.length}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-white/60">Uploaded Files</span>
-                    <span className="text-sm font-bold text-white">{notes.length}</span>
+                    <span className="text-xs text-muted-foreground">Uploaded Files</span>
+                    <span className="text-xs font-bold text-foreground">{notes.length}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-white/60">Newsletter Posts</span>
-                    <span className="text-sm font-bold text-white">{posts.length}</span>
+                    <span className="text-xs text-muted-foreground">Newsletter Posts</span>
+                    <span className="text-xs font-bold text-foreground">{posts.length}</span>
                   </div>
                 </div>
               </div>
-              <div className="pt-4 border-t border-white/5 mt-4 text-[10px] text-white/30 italic">
+              <div className="pt-4 border-t border-foreground/5 mt-4 text-[10px] text-muted-foreground/75 italic">
                 Active portal with real-time updates.
               </div>
             </Card>
 
             {/* Newsletter preview card */}
-            <Card className="md:col-span-2 border-white/10 bg-white/[0.01] overflow-hidden flex flex-col justify-between">
+            <Card className="md:col-span-2 border-foreground/10 bg-card overflow-hidden flex flex-col justify-between rounded-lg">
               <div>
-                <CardHeader className="pb-3">
+                <CardHeader className="pb-3 pt-6 px-6">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-semibold uppercase tracking-wider text-white/40">Latest Newsletter</CardTitle>
-                    <Mail className="size-4 text-purple-400" />
+                    <CardTitle className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground font-heading">Latest Newsletter</CardTitle>
+                    <Mail className="size-3.5 text-primary" />
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-2 px-6">
                   {latestPost ? (
                     <>
-                      <span className="text-[10px] font-semibold text-white/30 uppercase tracking-wide">
+                      <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wide">
                         {formatDate(latestPost.published_date)}
                       </span>
-                      <h4 className="text-base font-bold text-white leading-tight line-clamp-1">
+                      <h4 className="text-sm font-bold text-foreground leading-tight line-clamp-1 font-heading">
                         {latestPost.title}
                       </h4>
-                      <p className="text-xs text-white/50 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed font-sans">
                         {latestPost.body.replace(/[#*`_-]/g, "")}
                       </p>
                     </>
                   ) : (
-                    <p className="text-xs text-white/30 italic">No newsletter posts written yet.</p>
+                    <p className="text-xs text-muted-foreground italic">No newsletter posts written yet.</p>
                   )}
                 </CardContent>
               </div>
@@ -233,11 +234,11 @@ export default function PublicLandingPage() {
                   href="/newsletter"
                   className={buttonVariants({
                     variant: "ghost",
-                    className: "h-9 px-4 text-xs font-semibold text-indigo-400 hover:text-indigo-300 hover:bg-white/5 gap-1.5 p-0 self-start inline-flex items-center"
+                    className: "h-9 text-xs font-semibold text-primary hover:underline hover:bg-transparent gap-1.5 p-0 self-start inline-flex items-center apple-active-scale"
                   })}
                 >
                   View Newsletter Archive
-                  <ArrowRight className="size-3.5" />
+                  <ArrowRight className="size-3" />
                 </Link>
               </div>
             </Card>

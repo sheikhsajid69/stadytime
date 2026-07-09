@@ -52,17 +52,17 @@ export default function PublicNewsletterPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl w-full px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <div className="mx-auto max-w-3xl w-full px-4 py-16 sm:px-6 lg:px-8 space-y-12">
       {/* Hero Header */}
-      <div className="text-center max-w-xl mx-auto space-y-3.5">
-        <div className="mx-auto flex w-fit items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 px-3.5 py-1 text-xs font-medium text-purple-300">
-          <Sparkles className="size-3.5" />
+      <div className="text-center max-w-xl mx-auto space-y-4">
+        <div className="mx-auto flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-[10px] font-bold tracking-wider uppercase text-primary">
+          <Sparkles className="size-3" />
           Newsletter Feed
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-heading" style={{ letterSpacing: "-0.28px" }}>
           Daily Announcements
         </h1>
-        <p className="text-sm text-white/50 leading-relaxed">
+        <p className="text-xs text-muted-foreground leading-relaxed font-sans">
           Stay up-to-date with course content, schedule alterations, and newly released resources.
         </p>
       </div>
@@ -70,13 +70,13 @@ export default function PublicNewsletterPage() {
       {/* Main Feed Content */}
       {loading ? (
         <div className="flex h-64 items-center justify-center">
-          <Loader2 className="size-8 animate-spin text-purple-500" />
+          <Loader2 className="size-8 animate-spin text-primary" />
         </div>
       ) : posts.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl border border-white/5 bg-white/[0.01]">
-          <Mail className="mx-auto size-12 text-white/15 mb-3" />
-          <h4 className="text-sm font-bold text-white/60 mb-1">Feed is empty</h4>
-          <p className="text-xs text-white/40 italic">Check back later for announcements and newsletters.</p>
+        <div className="py-16 text-center rounded-lg border border-foreground/5 bg-secondary/20">
+          <Mail className="mx-auto size-12 text-muted-foreground/30 mb-3" />
+          <h4 className="text-sm font-bold text-foreground mb-1">Feed is empty</h4>
+          <p className="text-xs text-muted-foreground italic">Check back later for announcements and newsletters.</p>
         </div>
       ) : (
         <motion.div
@@ -86,21 +86,21 @@ export default function PublicNewsletterPage() {
           className="space-y-12"
         >
           {posts.map((post) => (
-            <motion.article key={post.id} variants={itemVariants} className="space-y-4">
+            <motion.article key={post.id} variants={itemVariants} className="space-y-3">
               {/* Date */}
-              <div className="flex items-center gap-2 text-xs font-bold text-white/40 uppercase tracking-widest leading-none">
-                <Calendar className="size-3.5 text-purple-400" />
+              <div className="flex items-center gap-2 text-[10px] font-bold text-primary uppercase tracking-wider leading-none">
+                <Calendar className="size-3.5" />
                 <span>{formatDate(post.published_date)}</span>
               </div>
 
               {/* Card Container */}
-              <div className="rounded-2xl border border-white/10 bg-white/[0.01] p-6 sm:p-8 backdrop-blur-sm shadow-xl shadow-purple-500/[0.01]">
-                <h2 className="text-xl font-bold text-white sm:text-2xl mb-4 leading-tight">
+              <div className="rounded-lg border border-foreground/10 bg-card p-6 sm:p-8 hover:apple-shadow transition-all duration-300">
+                <h2 className="text-lg font-bold text-foreground sm:text-xl mb-4 leading-tight font-heading">
                   {post.title}
                 </h2>
 
                 {/* Body Content */}
-                <div className="prose prose-invert max-w-none prose-headings:text-white prose-p:text-white/80 prose-li:text-white/80 prose-a:text-indigo-400 prose-code:text-indigo-300">
+                <div className="prose prose-neutral dark:prose-invert max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-a:text-primary prose-code:text-primary/95 text-sm font-sans leading-relaxed">
                   <ReactMarkdown remarkPlugins={[remarkGfm as any]}>
                     {post.body}
                   </ReactMarkdown>

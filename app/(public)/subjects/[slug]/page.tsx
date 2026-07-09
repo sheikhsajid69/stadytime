@@ -119,47 +119,32 @@ export default function PublicSubjectDetailPage({ params }: PageProps) {
       {/* Back button */}
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-sm font-medium text-white/40 hover:text-white/80 transition-colors"
+        className="inline-flex items-center gap-2 text-xs font-semibold text-primary hover:underline transition-colors apple-active-scale"
       >
-        <ArrowLeft className="size-4" />
+        <ArrowLeft className="size-3.5" />
         Back to subjects
       </Link>
 
       {/* Header Banner */}
-      <div
-        className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8"
-        style={
-          {
-            "--subject-color": subject.color,
-          } as React.CSSProperties
-        }
-      >
-        {/* Glow */}
-        <div
-          className="absolute -inset-px opacity-30 blur-2xl"
-          style={{
-            background: `radial-gradient(300px circle at 0% 0%, ${subject.color}15, transparent 60%)`,
-          }}
-        />
-
+      <div className="relative overflow-hidden rounded-lg border border-foreground/10 bg-card p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-start gap-4">
           <div
-            className="flex size-14 items-center justify-center rounded-xl text-3xl shrink-0"
+            className="flex size-12 items-center justify-center rounded-md text-3xl shrink-0"
             style={{
-              backgroundColor: `${subject.color}20`,
-              boxShadow: `0 0 0 1px ${subject.color}35`,
+              backgroundColor: `${subject.color}15`,
+              border: `1px solid ${subject.color}30`,
             }}
           >
             {subject.icon}
           </div>
           <div className="space-y-1.5 min-w-0">
-            <h1 className="text-2xl font-extrabold text-white sm:text-3xl truncate">
+            <h1 className="text-xl font-bold text-foreground sm:text-2xl truncate font-heading">
               {subject.name}
             </h1>
             {subject.description ? (
-              <p className="text-sm text-white/60 leading-relaxed max-w-2xl">{subject.description}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed max-w-xl font-sans">{subject.description}</p>
             ) : (
-              <p className="text-sm italic text-white/40">No description provided.</p>
+              <p className="text-xs italic text-muted-foreground/60">No description provided.</p>
             )}
           </div>
         </div>
@@ -167,48 +152,47 @@ export default function PublicSubjectDetailPage({ params }: PageProps) {
 
       {/* Filter and Notes list */}
       <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-3">
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <FileText className="size-5 text-indigo-400" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-foreground/10 pb-3">
+          <h2 className="text-xs font-bold text-foreground flex items-center gap-2 font-heading uppercase tracking-wide">
+            <FileText className="size-4 text-primary" />
             Subject Files
           </h2>
 
           {/* Search notes */}
           {notes.length > 0 && (
             <div className="relative w-full sm:max-w-xs">
-              <Search className="absolute left-3 top-2.5 size-4 text-white/40" />
+              <Search className="absolute left-3 top-2.5 size-3.5 text-muted-foreground/60" />
               <Input
                 placeholder="Search notes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 border-white/10 bg-white/[0.04] pl-9 text-xs text-white placeholder:text-white/20 focus:border-indigo-500/50"
+                className="h-8.5 rounded-full border-foreground/10 bg-secondary/80 pl-9 text-xs text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
           )}
         </div>
 
         {notes.length === 0 ? (
-          <div className="py-16 text-center rounded-2xl border border-white/5 bg-white/[0.01]">
-            <HelpCircle className="mx-auto size-12 text-white/15 mb-3" />
-            <h4 className="text-sm font-bold text-white/60 mb-1">No notes uploaded</h4>
-            <p className="text-xs text-white/40 italic">Notes and files for this subject will appear here once added by the admin.</p>
+          <div className="py-16 text-center rounded-lg border border-foreground/5 bg-secondary/20">
+            <HelpCircle className="mx-auto size-12 text-muted-foreground/30 mb-3" />
+            <h4 className="text-sm font-bold text-foreground mb-1">No notes uploaded</h4>
+            <p className="text-xs text-muted-foreground italic">Notes and files for this subject will appear here once added by the admin.</p>
           </div>
         ) : filteredNotes.length === 0 ? (
-          <div className="py-12 text-center text-white/30 text-xs italic">
+          <div className="py-12 text-center text-muted-foreground/60 text-xs italic">
             No notes match your search.
           </div>
         ) : (
           <div className="grid gap-3">
             {filteredNotes.map((note) => (
-              <Link key={note.id} href={`/notes/${note.id}`} className="group block">
+              <Link key={note.id} href={`/notes/${note.id}`} className="group block apple-active-scale">
                 <motion.div
-                  whileHover={{ scale: 1.01, x: 2 }}
-                  whileTap={{ scale: 0.99 }}
-                  className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-colors duration-300 hover:border-white/15 hover:bg-white/[0.04]"
+                  whileHover={{ x: 2 }}
+                  className="flex items-center justify-between rounded-lg border border-foreground/10 bg-card p-4 transition-all duration-300 hover:border-foreground/15 hover:apple-shadow"
                 >
                   <div className="flex items-center gap-3.5 min-w-0 pr-4">
                     <div
-                      className="flex size-10 shrink-0 items-center justify-center rounded-lg border text-xs font-extrabold uppercase"
+                      className="flex size-9 shrink-0 items-center justify-center rounded-md border text-[10px] font-bold uppercase"
                       style={{
                         borderColor: `${EXTENSION_COLORS[note.file_extension]}25`,
                         backgroundColor: `${EXTENSION_COLORS[note.file_extension]}08`,
@@ -218,13 +202,13 @@ export default function PublicSubjectDetailPage({ params }: PageProps) {
                       {note.file_extension.replace(".", "")}
                     </div>
 
-                    <div className="truncate space-y-0.5">
-                      <h3 className="text-sm font-semibold text-white/80 group-hover:text-white truncate" title={note.filename}>
+                    <div className="truncate space-y-0.5 font-sans">
+                      <h3 className="text-xs font-bold text-foreground group-hover:text-primary truncate" title={note.filename}>
                         {note.filename}
                       </h3>
-                      <div className="flex items-center gap-3 text-[10px] text-white/40 leading-none">
+                      <div className="flex items-center gap-3 text-[10px] text-muted-foreground leading-none">
                         <span className="flex items-center gap-1">
-                          <Calendar className="size-3 text-white/30" />
+                          <Calendar className="size-3 text-muted-foreground/70" />
                           {formatDate(note.created_at)}
                         </span>
                         <span>•</span>
@@ -233,8 +217,8 @@ export default function PublicSubjectDetailPage({ params }: PageProps) {
                     </div>
                   </div>
 
-                  <Badge variant="outline" className="border-indigo-500/20 bg-indigo-500/5 text-[10px] text-indigo-300 px-2 py-0.5 rounded-full shrink-0 group-hover:bg-indigo-500/10 group-hover:text-indigo-200">
-                    View File
+                  <Badge variant="outline" className="border-primary/20 bg-primary/5 text-[9px] font-bold tracking-wide uppercase text-primary px-2.5 py-0.5 rounded-full shrink-0 group-hover:bg-primary/10">
+                    View Note
                   </Badge>
                 </motion.div>
               </Link>

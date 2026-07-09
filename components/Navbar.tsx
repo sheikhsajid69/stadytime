@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, BookOpen, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -38,19 +39,17 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "sticky top-0 z-50 w-full border-b transition-all duration-300",
+        "sticky top-0 z-50 w-full border-b transition-all duration-300 apple-glass",
         scrolled
-          ? "border-white/10 bg-black/60 backdrop-blur-xl shadow-lg shadow-indigo-500/5"
-          : "border-transparent bg-transparent backdrop-blur-sm"
+          ? "border-foreground/10 shadow-sm"
+          : "border-transparent bg-transparent"
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo / Brand */}
-        <Link href="/" className="group flex items-center gap-2.5">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 shadow-md shadow-indigo-500/25 transition-shadow group-hover:shadow-lg group-hover:shadow-indigo-500/40">
-            <BookOpen className="size-5 text-white" />
-          </div>
-          <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-lg font-bold tracking-tight text-transparent">
+        <Link href="/" className="group flex items-center gap-2 apple-active-scale">
+          <BookOpen className="size-4.5 text-primary" />
+          <span className="text-sm font-bold tracking-tight text-foreground font-heading">
             Study Notes Hub
           </span>
         </Link>
@@ -62,17 +61,17 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className={cn(
-                "relative px-4 py-2 text-sm font-medium transition-colors",
+                "relative px-3.5 py-1.5 text-xs font-medium tracking-tight transition-colors",
                 isActive(link.href)
-                  ? "text-white"
-                  : "text-white/60 hover:text-white/90"
+                  ? "text-primary"
+                  : "text-foreground/60 hover:text-foreground/90"
               )}
             >
               {link.label}
               {isActive(link.href) && (
                 <motion.span
                   layoutId="nav-underline"
-                  className="absolute inset-x-2 -bottom-[1px] h-0.5 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500"
+                  className="absolute inset-x-3.5 -bottom-[12px] h-0.5 rounded-full bg-primary"
                   transition={{
                     type: "spring",
                     stiffness: 380,
@@ -87,21 +86,19 @@ export default function Navbar() {
           <Link
             href="/admin"
             className={cn(
-              "ml-2 flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-all",
-              isActive("/admin")
-                ? "border-indigo-500/50 bg-indigo-500/10 text-indigo-300"
-                : "border-white/10 text-white/50 hover:border-white/20 hover:text-white/80"
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "ml-2 text-xs font-semibold rounded-full border-foreground/10 hover:bg-foreground/5 apple-active-scale"
             )}
           >
-            <Shield className="size-3.5" />
-            Admin
+            <Shield className="size-3 text-primary" />
+            Admin Console
           </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex size-10 items-center justify-center rounded-lg text-white/70 transition-colors hover:bg-white/10 hover:text-white md:hidden"
+          className="flex size-9 items-center justify-center rounded-full text-foreground/75 transition-colors hover:bg-foreground/5 md:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -113,7 +110,7 @@ export default function Navbar() {
                 exit={{ rotate: 90, opacity: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <X className="size-5" />
+                <X className="size-4" />
               </motion.div>
             ) : (
               <motion.div
@@ -123,7 +120,7 @@ export default function Navbar() {
                 exit={{ rotate: -90, opacity: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <Menu className="size-5" />
+                <Menu className="size-4" />
               </motion.div>
             )}
           </AnimatePresence>
@@ -138,7 +135,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/10 bg-black/80 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-foreground/10 bg-background/95 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-4">
               {NAV_LINKS.map((link, i) => (
@@ -151,10 +148,10 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     className={cn(
-                      "flex items-center rounded-lg px-4 py-2.5 text-sm font-medium transition-colors",
+                      "flex items-center rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors",
                       isActive(link.href)
-                        ? "bg-indigo-500/10 text-indigo-300"
-                        : "text-white/60 hover:bg-white/5 hover:text-white"
+                        ? "bg-primary/5 text-primary"
+                        : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
                     )}
                   >
                     {link.label}
@@ -169,14 +166,14 @@ export default function Navbar() {
                 <Link
                   href="/admin"
                   className={cn(
-                    "flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors",
+                    "flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors",
                     isActive("/admin")
-                      ? "bg-indigo-500/10 text-indigo-300"
-                      : "text-white/50 hover:bg-white/5 hover:text-white/80"
+                      ? "bg-primary/5 text-primary"
+                      : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
                   )}
                 >
-                  <Shield className="size-3.5" />
-                  Admin
+                  <Shield className="size-3.5 text-primary" />
+                  Admin Console
                 </Link>
               </motion.div>
             </div>

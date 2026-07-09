@@ -12,44 +12,22 @@ interface SubjectCardProps {
 
 export default function SubjectCard({ subject, noteCount }: SubjectCardProps) {
   return (
-    <Link href={`/subjects/${subject.slug}`} className="group block">
+    <Link href={`/subjects/${subject.slug}`} className="group block apple-active-scale">
       <motion.div
-        whileHover={{ scale: 1.03, y: -4 }}
-        whileTap={{ scale: 0.98 }}
+        whileHover={{ y: -4 }}
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
-        className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition-colors duration-300 hover:border-white/20"
-        style={
-          {
-            "--subject-color": subject.color,
-          } as React.CSSProperties
-        }
+        className="relative overflow-hidden rounded-lg border border-foreground/10 bg-card p-6 transition-all duration-300 hover:border-foreground/15 hover:apple-shadow"
       >
-        {/* Glow effect on hover */}
-        <div
-          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-          style={{
-            background: `radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), ${subject.color}15, transparent 60%)`,
-          }}
-        />
-
-        {/* Top glow bar */}
-        <div
-          className="absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            background: `linear-gradient(90deg, transparent 0%, ${subject.color}80 50%, transparent 100%)`,
-          }}
-        />
-
         {/* Icon Circle */}
         <div
-          className="mb-4 flex size-12 items-center justify-center rounded-xl text-xl shadow-lg transition-shadow duration-300 group-hover:shadow-xl"
+          className="mb-4 flex size-11 items-center justify-center rounded-md text-xl"
           style={{
-            backgroundColor: `${subject.color}20`,
-            boxShadow: `0 0 0 1px ${subject.color}30`,
+            backgroundColor: `${subject.color}15`,
+            border: `1px solid ${subject.color}30`,
           }}
         >
           <span
-            className="text-lg transition-transform duration-300 group-hover:scale-110"
+            className="text-base transition-transform duration-300 group-hover:scale-110"
             role="img"
             aria-label={subject.name}
           >
@@ -58,26 +36,29 @@ export default function SubjectCard({ subject, noteCount }: SubjectCardProps) {
         </div>
 
         {/* Content */}
-        <h3 className="mb-1.5 text-base font-semibold text-white transition-colors">
+        <h3 className="mb-1 text-sm font-bold text-foreground font-heading">
           {subject.name}
         </h3>
 
         {subject.description && (
-          <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-white/50">
+          <p className="mb-4 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
             {subject.description}
           </p>
         )}
 
         {/* Note Count Badge */}
         {typeof noteCount === "number" && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between">
             <span
               className={cn(
-                "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
-                "bg-white/5 text-white/60 ring-1 ring-white/10"
+                "inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase",
+                "bg-secondary text-muted-foreground border border-foreground/5"
               )}
             >
               {noteCount} {noteCount === 1 ? "note" : "notes"}
+            </span>
+            <span className="text-xs font-semibold text-primary transition-colors group-hover:underline">
+              View Notes &rarr;
             </span>
           </div>
         )}

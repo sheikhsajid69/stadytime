@@ -87,34 +87,34 @@ export default function PublicReferencesPage() {
   return (
     <div className="mx-auto max-w-6xl w-full px-4 py-12 sm:px-6 lg:px-8 space-y-12">
       {/* Hero Header */}
-      <div className="text-center max-w-xl mx-auto space-y-3.5">
-        <div className="mx-auto flex w-fit items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
-          <Sparkles className="size-3.5" />
+      <div className="text-center max-w-xl mx-auto space-y-4">
+        <div className="mx-auto flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-[10px] font-bold tracking-wider uppercase text-primary">
+          <Sparkles className="size-3" />
           Curated Resources
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-heading" style={{ letterSpacing: "-0.28px" }}>
           Study References
         </h1>
-        <p className="text-sm text-white/50 leading-relaxed">
+        <p className="text-xs text-muted-foreground leading-relaxed font-sans">
           Curated collection of instructional videos, vertical Shorts, and external resource articles.
         </p>
       </div>
 
       {loading ? (
         <div className="flex h-64 items-center justify-center">
-          <Loader2 className="size-8 animate-spin text-emerald-500" />
+          <Loader2 className="size-8 animate-spin text-primary" />
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-10">
           {/* Subject Tab Selectors */}
           <div className="flex justify-center">
             <div className="flex flex-wrap gap-2 justify-center max-w-3xl">
               <button
                 onClick={() => setActiveSubjectId("all")}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold border transition-all ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold border transition-all apple-active-scale ${
                   activeSubjectId === "all"
-                    ? "border-emerald-500 bg-emerald-500/10 text-emerald-300"
-                    : "border-white/10 bg-white/[0.02] text-white/60 hover:border-white/20 hover:text-white"
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-foreground/10 bg-secondary/80 text-muted-foreground hover:border-foreground/20 hover:text-foreground"
                 }`}
               >
                 All Subjects
@@ -123,10 +123,10 @@ export default function PublicReferencesPage() {
                 <button
                   key={sub.id}
                   onClick={() => setActiveSubjectId(sub.id)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold border transition-all flex items-center gap-1.5 apple-active-scale ${
                     activeSubjectId === sub.id
-                      ? "border-emerald-500 bg-emerald-500/10 text-emerald-300"
-                      : "border-white/10 bg-white/[0.02] text-white/60 hover:border-white/20 hover:text-white"
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-foreground/10 bg-secondary/80 text-muted-foreground hover:border-foreground/20 hover:text-foreground"
                   }`}
                 >
                   <span>{sub.icon}</span>
@@ -137,17 +137,17 @@ export default function PublicReferencesPage() {
           </div>
 
           {currentRefs.length === 0 ? (
-            <div className="py-24 text-center rounded-2xl border border-white/5 bg-white/[0.01]">
-              <HelpCircle className="mx-auto size-12 text-white/10 mb-3" />
-              <p className="text-sm text-white/40 italic">No curated references found for this subject selection.</p>
+            <div className="py-24 text-center rounded-lg border border-foreground/5 bg-secondary/20">
+              <HelpCircle className="mx-auto size-12 text-muted-foreground/30 mb-3" />
+              <p className="text-xs text-muted-foreground italic">No curated references found for this subject selection.</p>
             </div>
           ) : (
             <div className="space-y-12">
               {/* Video embeds section */}
               {videoRefs.length > 0 && (
                 <div className="space-y-5">
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2 border-b border-white/5 pb-2">
-                    <Video className="size-4.5 text-indigo-400" />
+                  <h2 className="text-xs font-bold text-foreground flex items-center gap-2 border-b border-foreground/10 pb-2 font-heading uppercase tracking-wide">
+                    <Video className="size-4 text-primary" />
                     Lecture Videos & Tutorials
                   </h2>
 
@@ -159,9 +159,9 @@ export default function PublicReferencesPage() {
                   >
                     {videoRefs.map((ref) => (
                       <motion.div key={ref.id} variants={cardVariants}>
-                        <Card className="border-white/10 bg-white/[0.01] overflow-hidden group">
+                        <Card className="border-foreground/10 bg-card overflow-hidden group rounded-lg hover:apple-shadow transition-all duration-300">
                           {/* 16:9 Video Box */}
-                          <div className="relative aspect-video w-full bg-black/40 border-b border-white/5">
+                          <div className="relative aspect-video w-full bg-black/40 border-b border-foreground/10">
                             {ref.embed_code ? (
                               <div
                                 className="w-full h-full [&_iframe]:w-full [&_iframe]:h-full"
@@ -176,11 +176,11 @@ export default function PublicReferencesPage() {
                               />
                             )}
                           </div>
-                          <div className="p-4 space-y-1">
-                            <span className="text-[10px] text-white/40">
+                          <div className="p-4 space-y-1 font-sans">
+                            <span className="text-[10px] text-muted-foreground">
                               {ref.subject?.icon} {ref.subject?.name}
                             </span>
-                            <h3 className="text-sm font-bold text-white leading-snug group-hover:text-indigo-300 transition-colors">
+                            <h3 className="text-xs font-bold text-foreground leading-snug group-hover:text-primary transition-colors font-sans">
                               {ref.title}
                             </h3>
                           </div>
@@ -194,8 +194,8 @@ export default function PublicReferencesPage() {
               {/* Shorts section */}
               {shortRefs.length > 0 && (
                 <div className="space-y-5">
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2 border-b border-white/5 pb-2">
-                    <Smartphone className="size-4.5 text-pink-400" />
+                  <h2 className="text-xs font-bold text-foreground flex items-center gap-2 border-b border-foreground/10 pb-2 font-heading uppercase tracking-wide">
+                    <Smartphone className="size-4 text-primary" />
                     Short & Quick Concepts
                   </h2>
 
@@ -207,9 +207,9 @@ export default function PublicReferencesPage() {
                   >
                     {shortRefs.map((ref) => (
                       <motion.div key={ref.id} variants={cardVariants}>
-                        <Card className="border-white/10 bg-white/[0.01] overflow-hidden flex flex-col justify-between h-full group">
+                        <Card className="border-foreground/10 bg-card overflow-hidden flex flex-col justify-between h-full group rounded-lg hover:apple-shadow transition-all duration-300">
                           {/* 9:16 Shorts Box */}
-                          <div className="relative aspect-[9/16] w-full bg-black/40 border-b border-white/5">
+                          <div className="relative aspect-[9/16] w-full bg-black/40 border-b border-foreground/10">
                             {ref.embed_code ? (
                               <div
                                 className="w-full h-full [&_iframe]:w-full [&_iframe]:h-full"
@@ -224,11 +224,11 @@ export default function PublicReferencesPage() {
                               />
                             )}
                           </div>
-                          <div className="p-3.5 space-y-0.5">
-                            <span className="text-[9px] text-white/40">
+                          <div className="p-3.5 space-y-0.5 font-sans">
+                            <span className="text-[9px] text-muted-foreground">
                               {ref.subject?.icon} {ref.subject?.name}
                             </span>
-                            <h3 className="text-xs font-bold text-white leading-snug group-hover:text-pink-300 transition-colors line-clamp-1">
+                            <h3 className="text-[11px] font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-1">
                               {ref.title}
                             </h3>
                           </div>
@@ -242,8 +242,8 @@ export default function PublicReferencesPage() {
               {/* Links section */}
               {linkRefs.length > 0 && (
                 <div className="space-y-5">
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2 border-b border-white/5 pb-2">
-                    <Link2 className="size-4.5 text-emerald-400" />
+                  <h2 className="text-xs font-bold text-foreground flex items-center gap-2 border-b border-foreground/10 pb-2 font-heading uppercase tracking-wide">
+                    <Link2 className="size-4 text-primary" />
                     External Resources & Readings
                   </h2>
 
@@ -259,12 +259,12 @@ export default function PublicReferencesPage() {
                           href={ref.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group block"
+                          className="group block apple-active-scale"
                         >
-                          <Card className="border-white/10 bg-white/[0.01] overflow-hidden hover:border-white/20 transition-all duration-300 h-full flex flex-col justify-between">
+                          <Card className="border-foreground/10 bg-card overflow-hidden hover:border-foreground/15 hover:apple-shadow transition-all duration-300 h-full flex flex-col justify-between rounded-lg">
                             <div className="p-4 flex gap-3">
                               {/* Left side Thumbnail */}
-                              <div className="relative size-14 rounded-lg bg-white/[0.03] border border-white/10 shrink-0 flex items-center justify-center overflow-hidden">
+                              <div className="relative size-14 rounded-md bg-secondary border border-foreground/5 shrink-0 flex items-center justify-center overflow-hidden">
                                 {ref.thumbnail_url ? (
                                   <img
                                     src={ref.thumbnail_url}
@@ -275,18 +275,18 @@ export default function PublicReferencesPage() {
                                     }}
                                   />
                                 ) : (
-                                  <Link2 className="size-5 text-white/25" />
+                                  <Link2 className="size-5 text-muted-foreground/30" />
                                 )}
                               </div>
 
-                              <div className="space-y-1 truncate">
-                                <span className="text-[9px] text-white/40">
+                              <div className="space-y-1 truncate font-sans">
+                                <span className="text-[9px] text-muted-foreground">
                                   {ref.subject?.icon} {ref.subject?.name}
                                 </span>
-                                <h3 className="text-xs font-bold text-white truncate leading-snug group-hover:text-emerald-300 transition-colors">
+                                <h3 className="text-xs font-bold text-foreground truncate leading-snug group-hover:text-primary transition-colors font-sans">
                                   {ref.title}
                                 </h3>
-                                <p className="text-[10px] text-indigo-400 truncate flex items-center gap-1">
+                                <p className="text-[10px] text-primary truncate flex items-center gap-1 font-semibold group-hover:underline">
                                   Go to reference
                                   <ExternalLink className="size-2.5" />
                                 </p>

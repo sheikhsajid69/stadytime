@@ -64,8 +64,8 @@ export default function PublicNoteViewerPage({ params }: PageProps) {
 
   if (loading) {
     return (
-      <div className="flex flex-1 items-center justify-center bg-black py-24">
-        <Loader2 className="size-8 animate-spin text-indigo-500" />
+      <div className="flex flex-1 items-center justify-center bg-background py-24">
+        <Loader2 className="size-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -73,13 +73,13 @@ export default function PublicNoteViewerPage({ params }: PageProps) {
   if (error || !note) {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
-        <div className="rounded-xl border border-white/10 bg-white/[0.01] p-8">
-          <HelpCircle className="mx-auto size-12 text-red-400 mb-4" />
-          <h3 className="text-lg font-bold text-white mb-2">Note Not Found</h3>
-          <p className="text-sm text-white/50 mb-6">
+        <div className="rounded-lg border border-foreground/10 bg-card p-8">
+          <HelpCircle className="mx-auto size-12 text-destructive mb-4" />
+          <h3 className="text-sm font-bold text-foreground mb-2 font-heading">Note Not Found</h3>
+          <p className="text-xs text-muted-foreground mb-6 font-sans">
             The file you are looking for does not exist or has been removed.
           </p>
-          <Link href="/" className={buttonVariants({ className: "bg-indigo-500 hover:bg-indigo-600 font-semibold w-full" })}>
+          <Link href="/" className={buttonVariants({ className: "bg-primary hover:bg-primary/90 font-semibold w-full rounded-full text-xs py-2 apple-active-scale" })}>
             Return Home
           </Link>
         </div>
@@ -90,20 +90,20 @@ export default function PublicNoteViewerPage({ params }: PageProps) {
   return (
     <div className="mx-auto max-w-5xl w-full px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       {/* Breadcrumbs */}
-      <nav className="flex items-center gap-1.5 text-xs text-white/40">
-        <Link href="/" className="hover:text-white/80 transition-colors">
+      <nav className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wide text-muted-foreground">
+        <Link href="/" className="hover:text-primary transition-colors">
           Home
         </Link>
-        <ChevronRight className="size-3" />
+        <ChevronRight className="size-2.5" />
         {note.subject && (
           <>
-            <Link href={`/subjects/${note.subject.slug}`} className="hover:text-white/80 transition-colors">
+            <Link href={`/subjects/${note.subject.slug}`} className="hover:text-primary transition-colors">
               {note.subject.name}
             </Link>
-            <ChevronRight className="size-3" />
+            <ChevronRight className="size-2.5" />
           </>
         )}
-        <span className="text-white/60 truncate max-w-[200px]" title={note.filename}>
+        <span className="text-foreground truncate max-w-[200px]" title={note.filename}>
           {note.filename}
         </span>
       </nav>
@@ -112,15 +112,15 @@ export default function PublicNoteViewerPage({ params }: PageProps) {
       {note.subject && (
         <Link
           href={`/subjects/${note.subject.slug}`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-white/40 hover:text-white/80 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-primary hover:underline transition-colors apple-active-scale"
         >
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="size-3.5" />
           Back to subject notes
         </Link>
       )}
 
       {/* File Viewer Container */}
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.01] backdrop-blur-sm">
+      <div className="overflow-hidden rounded-lg border border-foreground/10 bg-card">
         <FileViewer noteId={note.id} filename={note.filename} extension={note.file_extension} />
       </div>
     </div>

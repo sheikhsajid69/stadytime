@@ -62,10 +62,10 @@ export default function SearchBar({
     >
       <div
         className={cn(
-          "group relative flex items-center overflow-hidden rounded-xl border transition-all duration-300",
+          "group relative flex items-center overflow-hidden rounded-full border transition-all duration-300",
           focused
-            ? "border-indigo-500/50 bg-white/[0.08] shadow-lg shadow-indigo-500/10 ring-2 ring-indigo-500/20"
-            : "border-white/10 bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.06]"
+            ? "border-primary bg-background ring-2 ring-primary/20"
+            : "border-foreground/10 bg-secondary/80 hover:border-foreground/20 hover:bg-secondary"
         )}
       >
         {/* Search Icon */}
@@ -73,7 +73,7 @@ export default function SearchBar({
           <Search
             className={cn(
               "size-4 transition-colors duration-200",
-              focused ? "text-indigo-400" : "text-white/40"
+              focused ? "text-primary" : "text-foreground/40"
             )}
           />
         </div>
@@ -87,7 +87,7 @@ export default function SearchBar({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           placeholder={placeholder}
-          className="h-11 w-full bg-transparent px-3 text-sm text-white placeholder:text-white/30 focus:outline-none"
+          className="h-11 w-full bg-transparent px-3 text-xs text-foreground placeholder:text-foreground/45 focus:outline-none font-sans font-medium"
         />
 
         {/* Clear Button */}
@@ -97,7 +97,7 @@ export default function SearchBar({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={handleClear}
-            className="mr-2 flex shrink-0 items-center justify-center rounded-md p-1 text-white/40 transition-colors hover:bg-white/10 hover:text-white/70"
+            className="mr-2.5 flex shrink-0 items-center justify-center rounded-full p-1 text-foreground/40 transition-colors hover:bg-foreground/5 hover:text-foreground/70"
             type="button"
             aria-label="Clear search"
           >
