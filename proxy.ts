@@ -6,7 +6,7 @@ const SESSION_COOKIE_NAME = 'session';
 const SESSION_SECRET = process.env.SESSION_SECRET || 'change-me-to-a-random-32-char-string';
 const encodedKey = new TextEncoder().encode(SESSION_SECRET);
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // ─── 1. Route Checking ───
